@@ -37,6 +37,9 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Prepare bridge test version
+        run: cp version.json agy_ide_bridge/pkg/buildinfo/version.json
+
       - name: Test IDE bridge
         working-directory: agy_ide_bridge
         run: go test ./...
