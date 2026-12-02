@@ -184,7 +184,7 @@ android {
 
     // the glibc runtime of this build's CPU (assets/glibc-min-<abi>.tar.xz)
     sourceSets.getByName("main").assets.srcDir("src/abi/$targetAbi/assets")
-    // a beta release is "AntiGem Beta" on the home screen (src/beta/res); debug builds stay "AntiGem Dev"
+    // a beta release is "AntiGem Beta" on the home screen (src/beta/res); debug builds are "BOSS AI Dev"
     if (isBetaBuild) sourceSets.getByName("release").res.srcDir("src/beta/res")
 
     signingConfigs {
@@ -1000,9 +1000,9 @@ androidComponents {
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateChangelog, GenerateChangelogTask::outputDir)
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateStrings, GenerateStringsTask::outputDir)
 
-        // Debug and release remain separately installable and both package ids are 10 characters for Termux relocation.
+        // Debug stays installable beside AntiGem Dev and BOSS AI release builds. Keep its id 10 characters for Termux relocation.
         // x86_64 keeps ai.antigem because its existing rootfs backup uses that app path.
-        if (variant.buildType == "debug" && !isX86) variant.applicationId.set("ai.antidev")
+        if (variant.buildType == "debug" && !isX86) variant.applicationId.set("ai.bosside")
 
         val amBuildType = if (variant.buildType == "release") "release" else "debug"
         val termuxAm = tasks.register<TermuxAmAssetTask>("termuxAm${variant.name.replaceFirstChar { it.uppercase() }}") {
