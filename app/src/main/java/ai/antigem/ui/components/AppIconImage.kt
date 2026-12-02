@@ -26,7 +26,9 @@ fun AppIconImage(contentDescription: String?, modifier: Modifier = Modifier) {
             modifier = layer
         )
         Image(
-            painter = painterResource(id = R.drawable.ic_launcher_foreground),
+            // Compose's painterResource supports raster images and vectors, but not the
+            // bitmap-wrapper XML drawable used by Android's adaptive launcher icon.
+            painter = painterResource(id = R.drawable.ic_launcher_robot_fg),
             contentDescription = contentDescription,
             contentScale = ContentScale.FillBounds,
             modifier = layer
