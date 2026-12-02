@@ -13,7 +13,7 @@ private val termuxAm = rootProject.file("termux-am/app/src/main")
 private val isX86 = rootProject.findProperty("abi") == "x86_64"
 private fun appPackage(buildType: String) = when {
     isX86 -> "ai.antigem" // Existing x86_64 rootfs backups use this identity.
-    buildType == "debug" -> "ai.bosside"
+    buildType == "debug" -> "ai.bossdev"
     else -> "ai.kettvan"
 }
 

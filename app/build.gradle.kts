@@ -162,7 +162,8 @@ android {
     defaultConfig {
         applicationId = if (isX86) "ai.antigem" else "ai.kettvan"
         minSdk = 24
-        targetSdk = 36
+        // Termux binaries must exec from this app's writable files/usr; Android blocks that for target API 29+.
+        targetSdk = 28
         versionCode = appVersionCode
         versionName = appVersionName
         // The arm64 build's local environment (glibc, proot, IDE bridge, bootstrap) is arm64 only, but armeabi-v7a is
@@ -1000,9 +1001,9 @@ androidComponents {
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateChangelog, GenerateChangelogTask::outputDir)
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateStrings, GenerateStringsTask::outputDir)
 
-        // Debug stays installable beside AntiGem Dev and BOSS AI release builds. Keep its id 10 characters for Termux relocation.
+        // Debug stays separate from AntiGem and earlier BOSS debug packages. Keep its id 10 characters for Termux relocation.
         // x86_64 keeps ai.antigem because its existing rootfs backup uses that app path.
-        if (variant.buildType == "debug" && !isX86) variant.applicationId.set("ai.bosside")
+        if (variant.buildType == "debug" && !isX86) variant.applicationId.set("ai.bossdev")
 
         val amBuildType = if (variant.buildType == "release") "release" else "debug"
         val termuxAm = tasks.register<TermuxAmAssetTask>("termuxAm${variant.name.replaceFirstChar { it.uppercase() }}") {
