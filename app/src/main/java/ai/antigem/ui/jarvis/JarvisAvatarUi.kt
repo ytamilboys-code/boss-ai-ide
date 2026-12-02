@@ -1,5 +1,6 @@
 package ai.antigem.ui.jarvis
 
+import android.graphics.BitmapFactory
 import ai.antigem.data.jarvis.JarvisAvatar
 import ai.antigem.i18n.L
 import android.graphics.Bitmap
@@ -39,13 +40,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -64,8 +65,11 @@ internal fun jarvisAvatar(): JarvisAvatar.Images? = JarvisAvatar.shown.collectAs
 
 /** The same illustrated robot used by the app icon, as the default Jarvis face. */
 @Composable
-internal fun jarvisRobotImage(): ImageBitmap = remember {
-    ImageBitmap.imageResource(ai.antigem.R.drawable.ic_launcher_robot_fg)
+internal fun jarvisRobotImage(): ImageBitmap {
+    val context = LocalContext.current
+    return remember(context) {
+        BitmapFactory.decodeResource(context.resources, ai.antigem.R.drawable.ic_launcher_robot_fg).asImageBitmap()
+    }
 }
 
 /** Draws a saved (already round) avatar picture as a disc of [radius] around [center]. */
