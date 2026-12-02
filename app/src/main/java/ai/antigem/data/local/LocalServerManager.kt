@@ -51,6 +51,7 @@ object LocalServerManager {
 
     private const val PREFS_NAME = "local_server_prefs"
     private const val KEY_BRIDGE_LAST_UPDATE_TIME = "bridge_last_update_time"
+    private const val BRIDGE_VERSION_MARKER = "agy_ide_bridge.version"
     /** The command the Ubuntu chroot's bridge was last started with (a running one is reused only with the same). */
     private const val KEY_CHROOT_BRIDGE_COMMAND = "chroot_bridge_command"
 
@@ -128,6 +129,7 @@ object LocalServerManager {
     private fun unpackBridgeIfNeeded(context: Context) {
         val binDir = LocalEnvironmentManager.getBinDir(context)
         val bridgeFile = File(binDir, "agy_ide_bridge")
+        val bridgeVersionFile = File(binDir, BRIDGE_VERSION_MARKER)
         val backupFile = File(binDir, "backup_bootstrap")
         val backupChatsFile = File(binDir, "backup_chats")
         val restoreChatsFile = File(binDir, "restore_chats")
@@ -152,8 +154,12 @@ object LocalServerManager {
         }
         val currentAppUpdateTime = packageInfo?.lastUpdateTime ?: 0L
 
+        val packagedBridgeVersion = runCatching { bridgeVersionFile.readText().trim() }.getOrDefault("")
         val needsCopy =
-            !bridgeFile.exists() || !backupFile.exists() || !backupChatsFile.exists() || !restoreChatsFile.exists() || !backupProjectsFile.exists() || !restoreProjectsFile.exists() || !gitCloneFile.exists() || (currentAppUpdateTime > 0L && currentAppUpdateTime != lastSavedUpdate)
+            !bridgeFile.exists() || !backupFile.exists() || !backupChatsFile.exists() || !restoreChatsFile.exists() ||
+                !backupProjectsFile.exists() || !restoreProjectsFile.exists() || !gitCloneFile.exists() ||
+                (currentAppUpdateTime > 0L && currentAppUpdateTime != lastSavedUpdate) ||
+                packagedBridgeVersion != ai.antigem.BuildConfig.VERSION_NAME
 
         if (needsCopy) {
             try {
@@ -198,6 +204,7 @@ object LocalServerManager {
                 if (currentAppUpdateTime > 0L) {
                     prefs.edit().putLong(KEY_BRIDGE_LAST_UPDATE_TIME, currentAppUpdateTime).apply()
                 }
+                bridgeVersionFile.writeText(ai.antigem.BuildConfig.VERSION_NAME)
                 Log.d(TAG, "[ServerManager] Successfully extracted assets to ${binDir.absolutePath}")
             } catch (e: Exception) {
                 Log.e(TAG, "[ServerManager] Failed to extract assets from bin/", e)

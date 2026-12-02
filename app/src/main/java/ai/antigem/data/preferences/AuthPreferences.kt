@@ -217,8 +217,18 @@ class AuthPreferences(private val context: Context) {
         private const val LEGACY_HUB_URL = "http://127.0.0.1:1235"
         private const val LEGACY_BRIDGE_HTTP_URL = "http://127.0.0.1:1234"
 
-        fun migrateHubUrl(url: String): String = if (url.trimEnd('/') == LEGACY_HUB_URL) DEFAULT_HUB_URL else url
-        fun migrateBridgeUrl(url: String): String = if (url.trimEnd('/') == LEGACY_BRIDGE_HTTP_URL) DEFAULT_BRIDGE_HTTP_URL else url
+        fun migrateHubUrl(url: String): String = when (url.trimEnd('/')) {
+            LEGACY_HUB_URL -> DEFAULT_HUB_URL
+            // The previous BOSS AI Dev debug package used the same ports as its earlier package ID. Move its
+            // saved loopback endpoint so it cannot keep talking to an older side-by-side installation.
+            "http://127.0.0.1:1239" -> if (ai.antigem.BuildConfig.DEBUG) DEFAULT_HUB_URL else url
+            else -> url
+        }
+        fun migrateBridgeUrl(url: String): String = when (url.trimEnd('/')) {
+            LEGACY_BRIDGE_HTTP_URL -> DEFAULT_BRIDGE_HTTP_URL
+            "http://127.0.0.1:1238" -> if (ai.antigem.BuildConfig.DEBUG) DEFAULT_BRIDGE_HTTP_URL else url
+            else -> url
+        }
 
         @Volatile
         private var storedHubUrl: String = DEFAULT_HUB_URL

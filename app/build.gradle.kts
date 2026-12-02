@@ -198,12 +198,13 @@ android {
     }
 
     // Local ports differ per app so they can all run side by side: the old com.termux build uses 1234/1235/8765,
-    // BOSS AI / KETTVAN (ai.kettvan) uses the release ports; debug ports remain isolated for local tooling.
+    // BOSS AI / KETTVAN (ai.kettvan) uses the release ports, and the renamed debug package has its own ports so an
+    // older BOSS AI Dev installation cannot keep answering its bridge requests with a stale token/version.
     buildTypes {
         debug {
-            buildConfigField("int", "BRIDGE_PORT", "1238")
-            buildConfigField("int", "HUB_PORT", "1239")
-            buildConfigField("int", "BROWSER_MCP_PORT", "8768")
+            buildConfigField("int", "BRIDGE_PORT", "1268")
+            buildConfigField("int", "HUB_PORT", "1269")
+            buildConfigField("int", "BROWSER_MCP_PORT", "8788")
             // the Linux bridge for the Ubuntu chroot is packed (see hasChroot)
             buildConfigField("boolean", "HAS_CHROOT", "${hasChroot("debug")}")
         }

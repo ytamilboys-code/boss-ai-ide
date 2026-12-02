@@ -37,6 +37,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Test IDE bridge
+        working-directory: agy_ide_bridge
+        run: go test ./...
+
+      - name: Test Android app
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:testDebugUnitTest
+
       - name: Build debug APK
         run: |
           chmod +x gradlew
