@@ -99,12 +99,16 @@ fun DrawScope.drawJarvisBot(
 @Composable
 fun JarvisBotIcon(size: Dp, color: Color = Cyan, modifier: Modifier = Modifier, animated: Boolean = false, visor: Color = Color(0xFF07101C)) {
     val avatar = jarvisAvatar()?.get(ai.antigem.data.jarvis.JarvisAvatar.Slot.IDLE)
+    val robot = jarvisRobotImage()
     if (avatar != null) {
         Canvas(modifier.size(size)) { drawAvatar(avatar, Offset(this.size.width / 2, this.size.height / 2), this.size.minDimension * 0.46f, color.alpha) }
         return
     }
     if (!animated) {
-        Canvas(modifier.size(size)) { drawJarvisBot(Offset(this.size.width / 2, this.size.height / 2), this.size.minDimension, color, visor = visor) }
+        Canvas(modifier.size(size)) {
+            val side = this.size.minDimension
+            drawImage(robot, dstOffset = androidx.compose.ui.unit.IntOffset(((this.size.width - side) / 2).toInt(), ((this.size.height - side) / 2).toInt()), dstSize = androidx.compose.ui.unit.IntSize(side.toInt(), side.toInt()), alpha = color.alpha)
+        }
         return
     }
     val t = rememberInfiniteTransition(label = "bot")
@@ -115,7 +119,8 @@ fun JarvisBotIcon(size: Dp, color: Color = Cyan, modifier: Modifier = Modifier, 
     )
     val look by t.animateFloat(-1f, 1f, infiniteRepeatable(tween(2200, easing = LinearEasing), RepeatMode.Reverse), label = "look")
     Canvas(modifier.size(size)) {
-        drawJarvisBot(Offset(this.size.width / 2, this.size.height / 2), this.size.minDimension, color, eyeOpen = blink, lookX = look * 0.6f, visor = visor)
+        val side = this.size.minDimension
+        drawImage(robot, dstOffset = androidx.compose.ui.unit.IntOffset(((this.size.width - side) / 2).toInt(), ((this.size.height - side) / 2).toInt()), dstSize = androidx.compose.ui.unit.IntSize(side.toInt(), side.toInt()), alpha = color.alpha)
     }
 }
 

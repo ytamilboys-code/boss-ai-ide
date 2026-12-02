@@ -728,6 +728,7 @@ fun SiriWaves(phase: Phase, level: Float, modifier: Modifier = Modifier) {
 fun IdleOrb(size: Dp, activeTasks: Int, attention: Boolean) {
     // the user's own picture (Settings → Jarvis → Screen & look → Custom avatar), else the robot
     val avatar = jarvisAvatar()?.get(if (attention) ai.antigem.data.jarvis.JarvisAvatar.Slot.ATTENTION else ai.antigem.data.jarvis.JarvisAvatar.Slot.IDLE)
+    val robot = jarvisRobotImage()
     val fill = if (avatar != null) JarvisPreferences.avatarScale.state.collectAsState().value.coerceIn(0.6f, 1f) else 1f
     Canvas(Modifier.size(size)) {
         val c = Offset(this.size.width / 2, this.size.height / 2)
@@ -735,7 +736,10 @@ fun IdleOrb(size: Dp, activeTasks: Int, attention: Boolean) {
         drawCircle(Color.Black.copy(alpha = 0.28f), radius = r, center = c.copy(y = c.y + r * 0.08f))
         drawCircle(Brush.radialGradient(listOf(Color(0xF0182640), Color(0xF00A0F1C)), c, r), radius = r * 0.96f, center = c)
         drawCircle(Cyan.copy(alpha = 0.5f), radius = r * 0.92f, center = c, style = Stroke(width = r * 0.06f))
-        if (avatar != null) drawAvatar(avatar, c, r * 0.86f * fill) else drawJarvisBot(c, r * 1.32f, Cyan)
+        if (avatar != null) drawAvatar(avatar, c, r * 0.86f * fill) else {
+            val side = r * 1.72f
+            drawImage(robot, dstOffset = androidx.compose.ui.unit.IntOffset((c.x - side / 2).toInt(), (c.y - side / 2).toInt()), dstSize = androidx.compose.ui.unit.IntSize(side.toInt(), side.toInt()))
+        }
         if (activeTasks > 0) {
             val sweep = (360f / activeTasks.coerceAtMost(4)) - 14f
             for (i in 0 until activeTasks.coerceAtMost(4)) {
@@ -780,6 +784,7 @@ fun JarvisOrb(phase: Phase, level: Float, size: Dp) {
     val glance by t.animateFloat(-1f, 1f, infiniteRepeatable(tween(1100), RepeatMode.Reverse), label = "glance")
     val smooth by animateFloatAsState(level, tween(90), label = "level")
     val color = accentOf(phase)
+    val robot = jarvisRobotImage()
     val avatar = jarvisAvatar()?.get(
         when (phase) {
             Phase.LISTENING -> ai.antigem.data.jarvis.JarvisAvatar.Slot.LISTENING
@@ -805,12 +810,9 @@ fun JarvisOrb(phase: Phase, level: Float, size: Dp) {
             val pulse = if (phase == Phase.LISTENING || phase == Phase.SPEAKING) 1f + smooth.coerceIn(0f, 1f) * 0.08f else 1f
             drawAvatar(avatar, c, r * 0.8f * fill * pulse)
         } else {
-            drawJarvisBot(
-                c, r * 1.3f, color,
-                lookX = if (phase == Phase.THINKING) glance else 0f,
-                mouth = if (phase == Phase.SPEAKING) smooth else 0f,
-                eyeGrow = if (phase == Phase.LISTENING) 1f + smooth * 0.35f else 1f
-            )
+            val pulse = if (phase == Phase.LISTENING || phase == Phase.SPEAKING) 1f + smooth.coerceIn(0f, 1f) * 0.06f else breathe
+            val side = r * 1.66f * pulse
+            drawImage(robot, dstOffset = androidx.compose.ui.unit.IntOffset((c.x - side / 2).toInt(), (c.y - side / 2).toInt()), dstSize = androidx.compose.ui.unit.IntSize(side.toInt(), side.toInt()))
         }
         if (phase == Phase.THINKING) {
             drawArc(

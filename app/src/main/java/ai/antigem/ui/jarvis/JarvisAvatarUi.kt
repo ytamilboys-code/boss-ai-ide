@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -60,6 +61,12 @@ import kotlin.math.roundToInt
 /** The user's Jarvis pictures while the custom avatar is on (null = draw the robot). */
 @Composable
 internal fun jarvisAvatar(): JarvisAvatar.Images? = JarvisAvatar.shown.collectAsState().value
+
+/** The same illustrated robot used by the app icon, as the default Jarvis face. */
+@Composable
+internal fun jarvisRobotImage(): ImageBitmap = remember {
+    ImageBitmap.imageResource(ai.antigem.R.drawable.ic_launcher_robot_fg)
+}
 
 /** Draws a saved (already round) avatar picture as a disc of [radius] around [center]. */
 internal fun DrawScope.drawAvatar(img: ImageBitmap, center: Offset, radius: Float, alpha: Float = 1f) {
