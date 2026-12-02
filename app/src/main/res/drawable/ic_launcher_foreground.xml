@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Transparent robot foreground; the adaptive icon background supplies the BOSS AI navy field. -->
 <bitmap xmlns:android="http://schemas.android.com/apk/res/android"
-    android:src="@drawable/ic_launcher_robot"
+    android:src="@drawable/ic_launcher_robot_fg"
     android:gravity="center" />
