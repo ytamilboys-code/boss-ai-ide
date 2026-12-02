@@ -103,7 +103,7 @@ fun GeminiTheme(
             SideEffect {
                 val window = activity.window
                 // Transparent, not the theme colour: the app paints its own background behind the status bar
-                // (edge-to-edge), so the drawer and its scrim can extend over it. On targetSdk 28 an opaque colour
+                // (edge-to-edge), so the drawer and its scrim can extend over it. On older target levels an opaque colour
                 // is drawn on top of the app and hid the top of the drawer.
                 window.statusBarColor = android.graphics.Color.TRANSPARENT
                 window.navigationBarColor = colorScheme.background.toArgb()

@@ -148,7 +148,7 @@ class MiniAppPage(private val host: MiniAppHost, app: MiniApp, override val path
 
     @Suppress("DEPRECATION")
     private fun applyDark(view: WebView, dark: Boolean) {
-        // targetSdk 28: this is what makes `prefers-color-scheme: dark` match, without darkening the page itself
+        // Retain WebView theme matching without darkening pages that provide their own theme.
         if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK_STRATEGY))
             WebSettingsCompat.setForceDarkStrategy(view.settings, WebSettingsCompat.DARK_STRATEGY_WEB_THEME_DARKENING_ONLY)
         if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK))
