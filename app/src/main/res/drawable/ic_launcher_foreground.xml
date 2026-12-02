@@ -1,25 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Original KETTVAN-inspired robot mark: friendly visor, antenna and warm status light. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- antenna -->
-    <path android:fillColor="#FFFFC857" android:pathData="M52,25h4v12h-4z" />
-    <path android:fillColor="#FFFFC857" android:pathData="M49,22a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
-    <!-- side audio pods -->
-    <path android:fillColor="#FFB92D43" android:pathData="M24,49a5,5 0,0 1,5 -5h5v20h-5a5,5 0,0 1,-5 -5z" />
-    <path android:fillColor="#FFB92D43" android:pathData="M74,44h5a5,5 0,0 1,5 5v10a5,5 0,0 1,-5 5h-5z" />
-    <!-- helmet -->
-    <path android:fillColor="#FFE4B84D" android:pathData="M31,45a23,23 0,0 1,46 0v16a23,23 0,0 1,-46 0z" />
-    <path android:fillColor="#FF8F2038" android:pathData="M35,46a19,19 0,0 1,38 0v12a19,19 0,0 1,-38 0z" />
-    <!-- luminous eyes -->
-    <path android:fillColor="#FFFFD36E" android:pathData="M41,51a4,5 0,1 1,8 0a4,5 0,1 1,-8 0" />
-    <path android:fillColor="#FFFFD36E" android:pathData="M59,51a4,5 0,1 1,8 0a4,5 0,1 1,-8 0" />
-    <!-- friendly mouth and jaw plate -->
-    <path android:fillColor="#FFFFD36E" android:pathData="M45,63h18a9,9 0,0 1,-18 0z" />
-    <path android:fillColor="#FFB92D43" android:pathData="M49,64h10v2h-10z" />
-    <!-- chin accent -->
-    <path android:fillColor="#FFFFC857" android:pathData="M45,76h18v4h-18z" />
-</vector>
+<!-- Transparent robot foreground; the adaptive icon background supplies the BOSS AI navy field. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_launcher_robot"
+    android:gravity="center" />
