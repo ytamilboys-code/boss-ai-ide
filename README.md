@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/readme/icon.svg" alt="AntiGem app icon" width="112">
+<img src="docs/readme/icon.svg" alt="BOSS AI KETTVAN IDE icon" width="112">
 
-# AntiGem
+# BOSS AI • KETTVAN IDE
+
+> An independent Android IDE fork of [SantoshKurmi/antigem](https://github.com/SantoshKurmi/antigem), released under the preserved GPL-3.0 license. Original AntiGem and its author remain credited throughout this project. KETTVAN robot direction was referenced from [ytamilboys-code/kettvan-smart-ai-robot](https://github.com/ytamilboys-code/kettvan-smart-ai-robot).
 
 *A gem that defies gravity. A full coding environment, light enough to carry in your pocket.*
 

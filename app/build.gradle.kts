@@ -160,7 +160,7 @@ android {
     compileSdk = 37
     compileSdkMinor = 1
     defaultConfig {
-        applicationId = "ai.antigem"
+        applicationId = if (isX86) "ai.antigem" else "ai.kettvan"
         minSdk = 24
         targetSdk = 28
         versionCode = appVersionCode
@@ -197,7 +197,7 @@ android {
     }
 
     // Local ports differ per app so they can all run side by side: the old com.termux build uses 1234/1235/8765,
-    // release (ai.antigem) 1236/1237/8767, debug (ai.antidev, see androidComponents below) 1238/1239/8768
+    // BOSS AI / KETTVAN (ai.kettvan) uses the release ports; debug ports remain isolated for local tooling.
     buildTypes {
         debug {
             buildConfigField("int", "BRIDGE_PORT", "1238")
@@ -223,7 +223,7 @@ android {
 
     base {
         // antiGem, antiGem-chroot or antiGem-x86_64
-        archivesName.set("antiGem$apkSuffix")
+        archivesName.set("BOSS_AI_IDE$apkSuffix")
     }
 
     compileOptions {
@@ -579,7 +579,7 @@ tasks.named("preBuild").configure { dependsOn(bundleMiniAppDocs) }
 
 /**
  * am.apk: the Java code of the Linux system's `am` command (termux-am), built from the termux-am submodule
- * (termux/TermuxAm, see termux-am-build/build.gradle.kts) so that it sends intents as ai.antigem. Termux's own one says
+ * (termux/TermuxAm, see termux-am-build/build.gradle.kts) so that it sends intents to this app identity. Termux's own one says
  * com.termux, which Android refuses for this app; TermuxRelocation puts ours in place of it. Each app variant gets the
  * same build type of it (debug app: debug am.apk, release app: release am.apk) as assets/bin/am.apk, from its own
  * generated folder so variants built together can't mix them up.
@@ -1000,10 +1000,8 @@ androidComponents {
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateChangelog, GenerateChangelogTask::outputDir)
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateStrings, GenerateStringsTask::outputDir)
 
-        // Debug builds are their own app, ai.antidev ("AntiGem Dev"), so they install next to the release one. It must
-        // have the length of com.termux (10): the Termux packages are rewritten for it byte for byte.
-        // TEMPORARY: x86_64 debug builds stay ai.antigem while the x86_64 rootfs is made on the emulator (its backup
-        // must have ai.antigem paths). Remove `&& !isX86` once that rootfs is hosted.
+        // Debug and release remain separately installable and both package ids are 10 characters for Termux relocation.
+        // x86_64 keeps ai.antigem because its existing rootfs backup uses that app path.
         if (variant.buildType == "debug" && !isX86) variant.applicationId.set("ai.antidev")
 
         val amBuildType = if (variant.buildType == "release") "release" else "debug"

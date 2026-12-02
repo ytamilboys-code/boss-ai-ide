@@ -321,7 +321,7 @@ object ThemeTokens {
 /** The themes that come with the app. */
 object BuiltInThemes {
     const val LIGHT_DEFAULT = "antigem_light"
-    const val DARK_DEFAULT = "discord"
+    const val DARK_DEFAULT = "jarvis_amber_deep_blue"
     /** The original AntiGem dark look (no longer the default; the id stays so a saved choice still finds it). */
     private const val ANTIGEM_DARK = "antigem_dark"
 
@@ -436,6 +436,14 @@ object BuiltInThemes {
         )
     }
 
+    /** BOSS AI Jarvis preset: amber controls and luminous accents on a deep blue IDE canvas. */
+    private fun jarvisAmberDeepBlue() = seeded(
+        "jarvis_amber_deep_blue", "Jarvis Amber & Deep Blue", "KETTVAN IDE's dark blue workspace with Jarvis amber accents", true,
+        0xFF071525, 0xFF0B1D31, 0xFF10263D, 0xFF17324D, 0xFFEAF2FA, 0xFF9BB0C5,
+        0xFFFFB52E, 0xFF2F83C5, 0xFFFFD166, 0xFF49D39A, 0xFFFFBF47, 0xFFFF6678, 0xFF61B8F5,
+        0xFF050F1B, listOf(0xFFFFC857, 0xFFFF7185, 0xFF67DDAA, 0xFFFFD166, 0xFF7187A0, 0xFF74C7FF, 0xFFFFAC59, 0xFFC6D5E5)
+    )
+
     /** A full theme from a few colors; everything else is worked out ([ThemeTokens.derive]). */
     private fun seeded(
         id: String, name: String, about: String, dark: Boolean,
@@ -523,6 +531,7 @@ object BuiltInThemes {
                 0xFF268BD2, 0xFF2AA198, 0xFF6C71C4, 0xFF859900, 0xFFB58900, 0xFFDC322F, 0xFF268BD2,
                 0xFF002B36, listOf(0xFF859900, 0xFFB58900, 0xFF2AA198, 0xFFD33682, 0xFF657B83, 0xFF268BD2, 0xFFCB4B16, 0xFF93A1A1)),
             // dark: the same
+            jarvisAmberDeepBlue(),
             discord(),
             seeded("obsidian", L.theme.appTheme.obsidian, L.theme.appTheme.refinedDeepBlackWithLayeredSurfaces, true,
                 0xFF0D0E12, 0xFF0D0E12, 0xFF16181D, 0xFF1F2229, 0xFFECEDF0, 0xFF9297A3,

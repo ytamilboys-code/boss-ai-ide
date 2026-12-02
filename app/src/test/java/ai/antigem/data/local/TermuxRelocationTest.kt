@@ -179,6 +179,22 @@ class TermuxRelocationTest {
     }
 
     @Test
+    fun releasePathsMigrateFromUpstreamAndBossPackagesWithoutChangingJavaNames() {
+        val bytes = "/data/data/ai.antigem/files/usr /data/user/0/ai.kettvan/files/home " +
+            "ai.antigem.app.TermuxService ai.kettvan.data.local.Service"
+        assertEquals(
+            "/data/data/ai.antidev/files/usr /data/user/0/ai.antidev/files/home " +
+                "ai.antigem.app.TermuxService ai.kettvan.data.local.Service",
+            String(TermuxRelocation.rewrite(bytes.toByteArray(), "ai.antidev", releasePaths = true))
+        )
+        assertEquals(
+            "/data/data/ai.kettvan/files/usr /data/user/0/ai.kettvan/files/home " +
+                "ai.antigem.app.TermuxService ai.kettvan.data.local.Service",
+            String(TermuxRelocation.rewrite(bytes.toByteArray(), "ai.kettvan", releasePaths = true))
+        )
+    }
+
+    @Test
     fun rewriteChangesOnlyTheMatchedBytes() {
         val bytes = "x/com.termux y com.termux.termuxam z com.termux".toByteArray()
         val out = TermuxRelocation.rewrite(bytes, "ai.antigem")

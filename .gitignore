@@ -1,6 +1,8 @@
 *.iml
 .gradle
+**/.gradle/
 /local.properties
+**/local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -9,6 +11,7 @@
 /.idea/assetWizardSettings.xml
 .DS_Store
 /build
+**/build/
 /captures
 .externalNativeBuild
 .cxx
@@ -16,6 +19,15 @@ local.properties
 *.jks
 *.keystore
 release.jks
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+secrets.properties
+credentials.json
 
 # Go Daemon & Bridge Build Outputs
 server/bin/

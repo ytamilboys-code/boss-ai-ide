@@ -1,0 +1,39 @@
+{
+  "format": "antigem-language",
+  "format_version": 2,
+  "id": "ta",
+  "code": "ta",
+  "name": "Tamil",
+  "native_name": "தமிழ்",
+  "rtl": false,
+  "description": "BOSS AI • KETTVAN IDE தமிழ் மொழி மற்றும் பதில் மொழி ஆதரவு.",
+  "authors": [
+    {
+      "name": "BOSS AI • KETTVAN IDE",
+      "role": "Translation"
+    }
+  ],
+  "based_on": "en",
+  "app_version": "2.0.6",
+  "strings": {
+    "common.cancel": "ரத்து செய்",
+    "common.save": "சேமி",
+    "common.done": "முடிந்தது",
+    "common.back": "பின் செல்",
+    "common.settings": "அமைப்புகள்",
+    "common.search": "தேடு",
+    "common.close": "மூடு",
+    "common.ok": "சரி",
+    "settings.language.appLanguage": "செயலி மொழி",
+    "settings.language.aiReplies": "AI பதில்கள்",
+    "settings.language.aiApp": "செயலி மொழி",
+    "settings.language.aiOther": "மற்ற மொழி",
+    "settings.language.aiLanguageLabel": "மொழி",
+    "settings.language.aiNow": "பதில்கள் {language} மொழியில் வரும்",
+    "settings.language.aiNotSet": "பதில்களின் மொழியை முகவர் தேர்வு செய்வார்",
+    "settings.language.codeLabel": "மொழிக் குறியீடு",
+    "settings.language.nameLabel": "மொழியின் பெயர்",
+    "settings.agentSkills.addSkillsFromGithub": "GitHub-இலிருந்து திறன்களைச் சேர்",
+    "settings.language.aiPrompt": "என்னிடம் தமிழில் பதிலளிக்கவும். குறியீடு, கட்டளைகள், கோப்புப் பெயர்கள், பாதைகள் மற்றும் தொழில்நுட்பச் சொற்களை அப்படியே வைத்திருக்கவும்."
+  }
+}
