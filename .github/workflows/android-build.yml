@@ -50,11 +50,13 @@ jobs:
           ./gradlew --no-daemon :app:testDebugUnitTest
 
       - name: Build debug APK
+        if: always()
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleDebug
 
       - name: Upload debug APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: BOSS_AI_IDE-debug
