@@ -1051,8 +1051,8 @@ class OpenCodeTranscript(var sessionId: String = "") {
         val answers = p.toolAnswers
         fun q(s: String) = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
         val output = if (answers != null) questions.mapIndexed { i, qq ->
-            q(qq.prompt) + "=" + q(answers.getOrNull(i)?.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: "Skipped")
-        }.joinToString(", ") else listOfNotNull(p.toolOutput.takeIf { it.isNotBlank() }, p.toolError).joinToString("\n")
+            "• ${qq.prompt}: ${answers.getOrNull(i)?.takeIf { it.isNotEmpty() }?.joinToString(", ") ?: "Skipped"}"
+        }.joinToString("\n") else listOfNotNull(p.toolOutput.takeIf { it.isNotBlank() }, p.toolError).joinToString("\n")
         return ToolCall(
             id = safeId(p.key.removePrefix("tool:")),
             name = "question",
